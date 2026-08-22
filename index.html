@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Pour Mon Amour, Smith — Chapitre 30</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,48 +17,294 @@
         html {
             scroll-behavior: smooth;
         }
+        html, body {
+            overflow-x: hidden;
+            max-width: 100%;
+        }
         body {
             background: #0b0a0a;
             color: #f2ede7;
             font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
             line-height: 1.5;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
         }
         ::-webkit-scrollbar { width: 2px; }
         ::-webkit-scrollbar-track { background: #1a1717; }
         ::-webkit-scrollbar-thumb { background: #8a7a6a; border-radius: 10px; }
+
+        /* ==========================================
+           CŒUR DORÉ ÉLÉGANT
+           ========================================== */
+        .gold-heart {
+            display: inline-block;
+            position: relative;
+            width: 1.2em;
+            height: 1.2em;
+            margin: 0 0.1em;
+            vertical-align: middle;
+            animation: heartPulse 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 8px rgba(200, 178, 151, 0.15));
+        }
+        .gold-heart::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #dac5b2 0%, #c8b297 30%, #f0e1d2 50%, #b7a08b 70%, #dac5b2 100%);
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50,90 C50,90 6,60 6,30 C6,14 18,3 33,3 C42,3 48,10 50,18 C52,10 58,3 67,3 C82,3 94,14 94,30 C94,60 50,90 50,90 Z'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50,90 C50,90 6,60 6,30 C6,14 18,3 33,3 C42,3 48,10 50,18 C52,10 58,3 67,3 C82,3 94,14 94,30 C94,60 50,90 50,90 Z'/%3E%3C/svg%3E");
+            -webkit-mask-size: 100% 100%;
+            mask-size: 100% 100%;
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-position: center;
+            mask-position: center;
+            animation: heartGlow 3s ease-in-out infinite alternate;
+            transform-origin: center;
+        }
+        .gold-heart::after {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: -20%;
+            width: 140%;
+            height: 140%;
+            background: radial-gradient(circle at 30% 30%, rgba(200, 178, 151, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+            animation: heartSparkle 4s ease-in-out infinite;
+            border-radius: 50%;
+        }
+        @keyframes heartPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        @keyframes heartGlow {
+            0% { filter: drop-shadow(0 0 4px rgba(200, 178, 151, 0.1)) drop-shadow(0 0 8px rgba(200, 178, 151, 0.05)); }
+            100% { filter: drop-shadow(0 0 12px rgba(200, 178, 151, 0.25)) drop-shadow(0 0 24px rgba(200, 178, 151, 0.08)); }
+        }
+        @keyframes heartSparkle {
+            0%, 100% { opacity: 0.3; transform: scale(1) rotate(0deg); }
+            50% { opacity: 0.8; transform: scale(1.1) rotate(10deg); }
+        }
+
+        /* Version grande */
+        .gold-heart-lg {
+            width: 2em;
+            height: 2em;
+            animation-duration: 2.5s;
+        }
+        .gold-heart-lg::after {
+            top: -30%;
+            left: -30%;
+            width: 160%;
+            height: 160%;
+        }
+
+        /* Version XL */
+        .gold-heart-xl {
+            width: 3em;
+            height: 3em;
+            animation-duration: 3s;
+        }
+        .gold-heart-xl::after {
+            top: -40%;
+            left: -40%;
+            width: 180%;
+            height: 180%;
+        }
+
+        /* Version avec texte à côté */
+        .gold-heart-text {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3em;
+        }
+
+        /* ==========================================
+           CURSOR LUMINEUX (caché sur mobile)
+           ========================================== */
+        .cursor-glow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(200, 178, 151, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: width 0.4s ease, height 0.4s ease, opacity 0.4s ease;
+            mix-blend-mode: screen;
+        }
+        .cursor-dot {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #c8b297;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s ease, height 0.2s ease, background 0.3s ease;
+            box-shadow: 0 0 20px rgba(200, 178, 151, 0.3);
+        }
+        .cursor-dot.active {
+            width: 30px;
+            height: 30px;
+            background: rgba(200, 178, 151, 0.1);
+            border: 1px solid rgba(200, 178, 151, 0.2);
+        }
+
+        /* ==========================================
+           FOND ANIMÉ (vagues de lumière)
+           ========================================== */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .bg-wave {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(200, 178, 151, 0.03) 0%, transparent 70%);
+            animation: floatWave 20s infinite ease-in-out;
+        }
+        .bg-wave:nth-child(1) {
+            width: 800px;
+            height: 800px;
+            top: -200px;
+            left: -200px;
+            animation-delay: 0s;
+            animation-duration: 25s;
+        }
+        .bg-wave:nth-child(2) {
+            width: 600px;
+            height: 600px;
+            bottom: -100px;
+            right: -100px;
+            animation-delay: -5s;
+            animation-duration: 30s;
+            background: radial-gradient(circle, rgba(165, 69, 58, 0.02) 0%, transparent 70%);
+        }
+        .bg-wave:nth-child(3) {
+            width: 400px;
+            height: 400px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -10s;
+            animation-duration: 35s;
+            background: radial-gradient(circle, rgba(200, 178, 151, 0.02) 0%, transparent 70%);
+        }
+        @keyframes floatWave {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+            25% { transform: translate(50px, -30px) scale(1.1); opacity: 0.6; }
+            50% { transform: translate(-20px, 40px) scale(0.9); opacity: 0.4; }
+            75% { transform: translate(30px, -10px) scale(1.05); opacity: 0.7; }
+        }
 
         .site-wrapper {
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 20px 60px;
             position: relative;
+            z-index: 2;
         }
 
-        /* --- navigation élégante --- */
+        /* ==========================================
+           MENU BURGER (mobile)
+           ========================================== */
+        .nav-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(15, 13, 12, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 245, 235, 0.05);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: all 0.4s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .nav-toggle.active {
+            background: rgba(15, 13, 12, 0.9);
+            border-color: rgba(200, 178, 151, 0.2);
+        }
+        .nav-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #d4c7ba;
+            transition: all 0.4s ease;
+            border-radius: 2px;
+        }
+        .nav-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .nav-toggle.active span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        .nav-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
         .nav-chapters {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
             gap: 0.8rem 1.8rem;
             padding: 2rem 0 1.5rem;
-            font-size: 0.75rem;
-            letter-spacing: 2px;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
             text-transform: uppercase;
-            border-bottom: 1px solid rgba(255, 245, 235, 0.08);
+            border-bottom: 1px solid rgba(255, 245, 235, 0.05);
             margin-bottom: 2.5rem;
+            backdrop-filter: blur(10px);
+            background: rgba(11, 10, 10, 0.3);
+            border-radius: 2px;
+            transition: all 0.5s ease;
         }
         .nav-chapters a {
             color: #b7a99a;
             text-decoration: none;
-            transition: 0.3s ease;
+            transition: 0.4s ease;
             font-weight: 300;
-            padding: 0.2rem 0.2rem;
+            padding: 0.3rem 0.5rem;
             border-bottom: 1px solid transparent;
+            position: relative;
+        }
+        .nav-chapters a::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #c8b297;
+            transition: width 0.4s ease;
+        }
+        .nav-chapters a:hover::after {
+            width: 100%;
         }
         .nav-chapters a:hover {
             color: #f0e1d2;
-            border-bottom: 1px solid #b7a08b;
         }
         .nav-chapters .chapter-number {
             color: #7f6e5e;
@@ -68,29 +314,49 @@
 
         /* --- sections / pages --- */
         .chapter {
-            min-height: 80vh;
-            padding: 2rem 0 4rem;
+            min-height: 90vh;
+            min-height: 100svh;
+            padding: 3rem 0 5rem;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
             opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 1s ease, transform 1s ease;
-            border-bottom: 1px solid rgba(255, 245, 235, 0.04);
+            transform: translateY(60px) scale(0.98);
+            transition: opacity 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                        transform 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border-bottom: 1px solid rgba(255, 245, 235, 0.03);
             scroll-margin-top: 80px;
+            position: relative;
+        }
+        @media (max-width: 768px) {
+            .chapter { scroll-margin-top: 24px; }
+        }
+        .chapter::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 0;
+            background: linear-gradient(to bottom, transparent, rgba(200, 178, 151, 0.1), transparent);
+            transition: height 1.5s ease;
+        }
+        .chapter.visible::before {
+            height: 100%;
         }
         .chapter.visible {
             opacity: 1;
-            transform: translateY(0);
+            transform: translateY(0) scale(1);
         }
 
         /* typographie */
         h1, h2, h3, .serif {
             font-family: 'Cormorant Garamond', serif;
             font-weight: 300;
-            letter-spacing: 3px;
+            letter-spacing: 4px;
         }
         .serif-italic {
             font-family: 'Cormorant Garamond', serif;
@@ -103,14 +369,94 @@
             letter-spacing: 1px;
         }
         .spaced {
-            letter-spacing: 6px;
+            letter-spacing: 8px;
             text-transform: uppercase;
         }
         .gold-text { color: #c8b297; }
         .bordeaux-text { color: #a5453a; }
+
+        /* ==========================================
+           TYPOGRAPHIE FLUIDE
+           S'adapte en continu a la largeur d'ecran,
+           au lieu de sauter par paliers de media query.
+           ========================================== */
+        .fx-eyebrow {
+            font-size: clamp(0.62rem, 1.6vw + 0.4rem, 1rem);
+            letter-spacing: clamp(3px, 1.4vw, 8px);
+        }
+        .fx-subtitle {
+            font-size: clamp(1.3rem, 4.6vw + 0.3rem, 2.5rem);
+            letter-spacing: clamp(1px, 0.9vw, 6px);
+            line-height: 1.35;
+        }
+        .fx-name {
+            font-size: clamp(2.3rem, 9vw + 0.6rem, 4.5rem);
+            letter-spacing: clamp(2px, 2vw, 10px);
+        }
+        .fx-title {
+            font-size: clamp(1.5rem, 5vw + 0.4rem, 3.2rem);
+            letter-spacing: clamp(1px, 0.9vw, 6px);
+            line-height: 1.3;
+        }
+        .fx-subheading {
+            font-size: clamp(1.15rem, 4vw + 0.3rem, 2rem);
+            letter-spacing: clamp(2px, 1.4vw, 12px);
+        }
+        .fx-display {
+            font-size: clamp(1.7rem, 6.5vw + 0.4rem, 4rem);
+            letter-spacing: clamp(2px, 1.3vw, 10px);
+            line-height: 1.25;
+        }
+        .fx-display-sm {
+            font-size: clamp(1.35rem, 5vw + 0.4rem, 2.8rem);
+            letter-spacing: clamp(1px, 1vw, 10px);
+            line-height: 1.3;
+        }
+        .fx-quote {
+            font-size: clamp(1.02rem, 3.4vw + 0.3rem, 2rem);
+            letter-spacing: clamp(0.3px, 0.25vw, 2px);
+            line-height: 1.5;
+        }
+        .fx-quote-sm {
+            font-size: clamp(0.95rem, 2vw + 0.5rem, 1.3rem);
+            line-height: 1.5;
+        }
+        .fx-script {
+            font-size: clamp(1.35rem, 5.5vw + 0.3rem, 2.5rem);
+        }
+        .fx-word-line {
+            font-size: clamp(0.85rem, 2.2vw + 0.4rem, 1.2rem);
+            letter-spacing: clamp(1px, 0.6vw, 3px);
+        }
+        h1, h2, h3, .serif, .serif-italic, .script,
+        .fx-title, .fx-display, .fx-display-sm, .fx-name,
+        .fx-subtitle, .fx-subheading, .fx-quote, .fx-script {
+            overflow-wrap: break-word;
+            word-break: break-word;
+            hyphens: auto;
+        }
+        :focus-visible {
+            outline: 1px solid #c8b297;
+            outline-offset: 4px;
+            border-radius: 2px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
         .fine-line {
-            width: 60px;
+            width: 80px;
             height: 1px;
+            background: linear-gradient(to right, transparent, #8a7a6a, transparent);
+            margin: 1.5rem auto;
+        }
+        .fine-line-thick {
+            width: 40px;
+            height: 2px;
             background: #8a7a6a;
             margin: 1.2rem auto;
         }
@@ -118,58 +464,84 @@
         .btn-enter {
             display: inline-block;
             margin-top: 2.5rem;
-            padding: 0.9rem 2.8rem;
-            border: 1px solid #b7a08b;
+            padding: 1rem 3.5rem;
+            border: 1px solid rgba(183, 160, 139, 0.3);
             color: #f2ede7;
             text-decoration: none;
-            letter-spacing: 5px;
-            font-size: 0.8rem;
+            letter-spacing: 6px;
+            font-size: 0.75rem;
             text-transform: uppercase;
-            transition: 0.4s ease;
+            transition: 0.5s ease;
             background: transparent;
             backdrop-filter: blur(2px);
             cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn-enter::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(183, 160, 139, 0.05), transparent);
+            transition: left 0.6s ease;
+        }
+        .btn-enter:hover::before {
+            left: 100%;
         }
         .btn-enter:hover {
-            background: rgba(183, 160, 139, 0.08);
-            border-color: #dac5b2;
-            box-shadow: 0 0 30px rgba(200, 178, 151, 0.06);
+            border-color: #c8b297;
+            box-shadow: 0 0 40px rgba(200, 178, 151, 0.05);
+            transform: scale(1.02);
+            letter-spacing: 8px;
+        }
+        .btn-enter:active {
+            transform: scale(0.97);
         }
 
-        /* glassmorphism subtil */
+        /* glassmorphism amélioré */
         .glass-card {
-            background: rgba(20, 17, 16, 0.5);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            border: 1px solid rgba(255, 245, 235, 0.06);
-            padding: 2rem 2.5rem;
-            border-radius: 4px;
+            background: rgba(20, 17, 16, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 245, 235, 0.05);
+            padding: 2.5rem 3rem;
+            border-radius: 6px;
             max-width: 780px;
             margin: 0 auto;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,245,235,0.02);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,245,235,0.04);
         }
 
         /* animations progressives */
         .fade-item {
             opacity: 0;
-            transform: translateY(12px);
-            transition: opacity 1.2s ease, transform 1.2s ease;
+            transform: translateY(20px);
+            transition: opacity 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                        transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
         .fade-item.visible {
             opacity: 1;
             transform: translateY(0);
         }
-        .delay-1 { transition-delay: 0.1s; }
-        .delay-2 { transition-delay: 0.3s; }
-        .delay-3 { transition-delay: 0.6s; }
-        .delay-4 { transition-delay: 0.9s; }
-        .delay-5 { transition-delay: 1.2s; }
-        .delay-6 { transition-delay: 1.5s; }
-        .delay-7 { transition-delay: 1.8s; }
-        .delay-8 { transition-delay: 2.1s; }
-        .delay-9 { transition-delay: 2.4s; }
-        .delay-10 { transition-delay: 2.7s; }
-        .delay-11 { transition-delay: 3.0s; }
+        .delay-1 { transition-delay: 0.15s; }
+        .delay-2 { transition-delay: 0.35s; }
+        .delay-3 { transition-delay: 0.55s; }
+        .delay-4 { transition-delay: 0.75s; }
+        .delay-5 { transition-delay: 0.95s; }
+        .delay-6 { transition-delay: 1.15s; }
+        .delay-7 { transition-delay: 1.35s; }
+        .delay-8 { transition-delay: 1.55s; }
+        .delay-9 { transition-delay: 1.75s; }
+        .delay-10 { transition-delay: 1.95s; }
+        .delay-11 { transition-delay: 2.15s; }
 
         /* particules / lumière */
         .light-particles {
@@ -185,128 +557,193 @@
             width: 100%; height: 100%;
             pointer-events: none;
             background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MDAiIGhlaWdodD0iNTAwIj48ZmlsdGVyIGlkPSJmIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjc1IiBudW1PY3RhdmVzPSI0IiAvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iNTAwIiBmaWx0ZXI9InVybCgjZikiIG9wYWNpdHk9IjAuMDYiIC8+PC9zdmc+');
-            opacity: 0.2;
+            opacity: 0.3;
             z-index: 1;
             mix-blend-mode: overlay;
         }
 
         /* page spécifique */
         .big-number {
-            font-size: 11rem;
+            font-size: clamp(3.2rem, 20vw, 12rem);
             font-weight: 200;
             line-height: 1;
             font-family: 'Cormorant Garamond', serif;
             color: #dac5b2;
-            text-shadow: 0 0 60px rgba(200, 178, 151, 0.08);
+            text-shadow: 0 0 80px rgba(200, 178, 151, 0.05);
+            letter-spacing: 10px;
+            transition: text-shadow 0.5s ease;
+        }
+        .big-number:hover {
+            text-shadow: 0 0 120px rgba(200, 178, 151, 0.1);
         }
         .timeline-numbers {
             display: flex;
-            gap: 0.8rem;
+            gap: 1rem;
             justify-content: center;
             flex-wrap: wrap;
-            font-size: 2.2rem;
+            font-size: 2.5rem;
             font-weight: 200;
             color: #b7a08b;
-            letter-spacing: 6px;
+            letter-spacing: 8px;
+        }
+        .timeline-numbers span {
+            transition: all 0.4s ease;
         }
 
         /* cartes wishes */
         .wish-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 1.8rem;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
             width: 100%;
             max-width: 900px;
             margin: 2rem auto;
         }
         .wish-card {
-            background: rgba(20, 17, 16, 0.4);
-            backdrop-filter: blur(4px);
-            border: 1px solid rgba(255, 245, 235, 0.04);
-            padding: 1.6rem 1rem;
-            border-radius: 2px;
-            transition: 0.3s;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            background: rgba(20, 17, 16, 0.3);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 245, 235, 0.03);
+            padding: 1.8rem 1.2rem;
+            border-radius: 4px;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .wish-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(200, 178, 151, 0.02) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+        .wish-card:active::before {
+            opacity: 1;
+        }
+        .wish-card:hover::before {
+            opacity: 1;
         }
         .wish-card:hover {
-            border-color: #a88d79;
-            background: rgba(30, 25, 22, 0.6);
+            border-color: rgba(183, 160, 139, 0.2);
+            background: rgba(30, 25, 22, 0.5);
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        .wish-card:active {
+            transform: scale(0.97);
         }
         .wish-card h4 {
             font-family: 'Cormorant Garamond', serif;
             font-weight: 400;
-            letter-spacing: 4px;
+            letter-spacing: 6px;
             color: #dac5b2;
-            margin-bottom: 0.6rem;
-            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
         }
         .wish-card p {
             font-size: 0.85rem;
             color: #d4c7ba;
             font-weight: 200;
-            line-height: 1.4;
+            line-height: 1.5;
         }
 
         /* lettre manuscrite */
         .letter-box {
             max-width: 700px;
             margin: 0 auto;
-            padding: 2.5rem 2rem;
-            background: rgba(15, 13, 12, 0.6);
-            backdrop-filter: blur(3px);
-            border-left: 2px solid #7f6e5e;
-            border-right: 2px solid #7f6e5e;
+            padding: 3rem 2.5rem;
+            background: rgba(15, 13, 12, 0.5);
+            backdrop-filter: blur(6px);
+            border-left: 2px solid rgba(127, 110, 94, 0.3);
+            border-right: 2px solid rgba(127, 110, 94, 0.3);
             font-family: 'Cormorant Garamond', serif;
             font-size: 1.2rem;
-            line-height: 1.7;
+            line-height: 1.8;
             color: #e7dbd0;
             text-align: left;
+            transition: all 0.5s ease;
+            position: relative;
+        }
+        .letter-box::before,
+        .letter-box::after {
+            content: '"';
+            font-size: 4rem;
+            color: rgba(200, 178, 151, 0.05);
+            font-family: 'Cormorant Garamond', serif;
+            position: absolute;
+        }
+        .letter-box::before {
+            top: -10px;
+            left: 10px;
+        }
+        .letter-box::after {
+            bottom: -30px;
+            right: 10px;
+        }
+        .letter-box:hover {
+            border-left-color: rgba(127, 110, 94, 0.6);
+            border-right-color: rgba(127, 110, 94, 0.6);
         }
         .letter-box .script-sign {
             font-family: 'Petit Formal Script', cursive;
-            font-size: 1.6rem;
-            margin-top: 1.5rem;
+            font-size: 1.8rem;
+            margin-top: 2rem;
             color: #c8b297;
+            text-align: right;
         }
 
         /* gift box animation */
         .gift-box {
-            width: 180px;
-            height: 140px;
+            width: 200px;
+            height: 160px;
             margin: 2rem auto;
             background: #1f1a17;
-            border: 1px solid #5f4f3f;
+            border: 1px solid rgba(95, 79, 63, 0.3);
             position: relative;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
-            transition: all 1.2s ease;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.8);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .gift-box:hover {
+            border-color: rgba(183, 160, 139, 0.2);
         }
         .gift-box.open {
             background: #2a221e;
-            border-color: #b7a08b;
-            box-shadow: 0 0 80px rgba(200, 178, 151, 0.08);
+            border-color: rgba(183, 160, 139, 0.3);
+            box-shadow: 0 0 100px rgba(200, 178, 151, 0.05);
         }
         .gift-lid {
             width: 100%;
-            height: 30px;
+            height: 35px;
             background: #2f2722;
-            border-bottom: 1px solid #5f4f3f;
-            transition: 1s ease;
+            border-bottom: 1px solid rgba(95, 79, 63, 0.3);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             transform-origin: top;
         }
         .gift-box.open .gift-lid {
-            transform: rotateX(90deg);
-            opacity: 0.4;
+            transform: rotateX(90deg) translateY(-10px);
+            opacity: 0.2;
         }
         .gift-ribbon {
             position: absolute;
-            top: 15px;
+            top: 17px;
             left: 50%;
             transform: translateX(-50%);
-            width: 6px;
-            height: 80px;
+            width: 8px;
+            height: 90px;
             background: #a5453a;
+            transition: background 0.8s ease;
         }
-        .gift-box.open .gift-ribbon { background: #b85a4a; }
+        .gift-box.open .gift-ribbon { 
+            background: #b85a4a;
+            box-shadow: 0 0 30px rgba(165, 69, 58, 0.2);
+        }
 
         /* confettis élégants */
         .confetti-container {
@@ -327,99 +764,351 @@
             animation: fall linear forwards;
         }
         @keyframes fall {
-            0% { transform: translateY(-20px) rotate(0deg); opacity: 0.3; }
-            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+            0% { transform: translateY(-20px) rotate(0deg) scale(0.5); opacity: 0.1; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(1080deg) scale(1); opacity: 0; }
         }
 
-        /* musique button */
+        /* musique button amélioré */
         .music-btn {
             position: fixed;
             bottom: 30px;
             right: 30px;
-            background: rgba(15, 13, 12, 0.6);
-            backdrop-filter: blur(8px);
-            border: 1px solid #5f4f3f;
+            background: rgba(15, 13, 12, 0.5);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(95, 79, 63, 0.2);
             color: #d4c7ba;
-            padding: 10px 16px;
-            border-radius: 30px;
-            font-size: 0.7rem;
-            letter-spacing: 1px;
+            padding: 12px 22px;
+            border-radius: 40px;
+            font-size: clamp(0.55rem, 1.6vw, 0.7rem);
+            letter-spacing: 2px;
             cursor: pointer;
             z-index: 100;
-            transition: 0.3s;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            -webkit-tap-highlight-color: transparent;
         }
         .music-btn:hover {
-            border-color: #b7a08b;
-            background: rgba(30, 25, 22, 0.8);
+            border-color: rgba(183, 160, 139, 0.4);
+            background: rgba(30, 25, 22, 0.6);
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(200, 178, 151, 0.03);
+        }
+        .music-btn:active {
+            transform: scale(0.95);
+        }
+        .music-btn .pulse {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #a5453a;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
         }
 
         /* scroll indicator */
         .scroll-hint {
             font-size: 0.7rem;
             color: #5f4f3f;
-            letter-spacing: 4px;
+            letter-spacing: 6px;
             margin-top: 3rem;
             font-weight: 200;
             text-transform: uppercase;
+            animation: fadeInOut 3s infinite;
+        }
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.8; }
         }
         .footer-sign {
             margin-top: 4rem;
             font-size: 0.75rem;
-            letter-spacing: 3px;
+            letter-spacing: 4px;
             color: #5f4f3f;
             border-top: 1px solid rgba(255,245,235,0.03);
             padding-top: 2rem;
             text-align: center;
         }
 
-        @media (max-width: 700px) {
-            .nav-chapters { gap: 0.3rem 0.8rem; font-size: 0.6rem; }
-            .big-number { font-size: 6rem; }
-            .glass-card { padding: 1.5rem; }
-            .letter-box { font-size: 1rem; padding: 1.5rem; }
-            .wish-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
-            .chapter { min-height: 70vh; padding: 1.5rem 0; }
+        /* ==========================================
+           RESPONSIVE - MOBILE & TABLETTE
+           ========================================== */
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: flex;
+            }
+            .nav-chapters {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 1.5rem;
+                background: rgba(11, 10, 10, 0.95);
+                backdrop-filter: blur(20px);
+                border-bottom: none;
+                padding: 2rem;
+                margin: 0;
+                transform: translateY(-100%);
+                transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+                z-index: 999;
+                border-radius: 0;
+            }
+            .nav-chapters.open {
+                transform: translateY(0);
+            }
+            .nav-chapters a {
+                font-size: 1.2rem;
+                padding: 0.8rem 1.5rem;
+                letter-spacing: 4px;
+            }
+            .nav-chapters a::after {
+                display: none;
+            }
+            .nav-chapters a:hover {
+                color: #dac5b2;
+                background: rgba(200, 178, 151, 0.05);
+                border-radius: 4px;
+            }
+
+            .chapter {
+                min-height: 80vh;
+                padding: 2rem 0 3rem;
+            }
+            .glass-card {
+                padding: 1.5rem;
+                margin: 0 0.5rem;
+            }
+            .letter-box {
+                font-size: 1rem;
+                padding: 1.5rem;
+                margin: 0 0.5rem;
+                border-left: none;
+                border-right: none;
+            }
+            .letter-box .script-sign {
+                font-size: 1.4rem;
+            }
+            .wish-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+                padding: 0 0.5rem;
+            }
+            .wish-card {
+                padding: 1.2rem 0.8rem;
+            }
+            .wish-card h4 {
+                font-size: 1rem;
+                letter-spacing: 3px;
+            }
+            .wish-card p {
+                font-size: 0.75rem;
+            }
+            
+            .btn-enter {
+                padding: 0.8rem 2.5rem;
+                font-size: 0.65rem;
+                letter-spacing: 4px;
+            }
+            
+            .music-btn {
+                bottom: calc(20px + env(safe-area-inset-bottom));
+                right: calc(20px + env(safe-area-inset-right));
+                padding: 10px 16px;
+            }
+            
+            .cursor-glow, .cursor-dot {
+                display: none;
+            }
+            body {
+                cursor: auto;
+            }
+            
+            .timeline-numbers {
+                font-size: 1.8rem;
+                gap: 0.5rem;
+                letter-spacing: 4px;
+            }
+            
+            .light-particles {
+                opacity: 0.5;
+            }
+            
+            .confetti-piece {
+                width: 5px;
+                height: 5px;
+            }
+
+            /* Cœurs dorés adaptés mobile */
+            .gold-heart {
+                width: 1em;
+                height: 1em;
+            }
+            .gold-heart-lg {
+                width: 1.6em;
+                height: 1.6em;
+            }
+            .gold-heart-xl {
+                width: 2.2em;
+                height: 2.2em;
+            }
         }
+
         @media (max-width: 480px) {
-            .wish-grid { grid-template-columns: 1fr; }
-            .nav-chapters { flex-direction: column; align-items: center; gap: 0.2rem; }
-            .big-number { font-size: 4rem; }
+            .wish-grid {
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
+            }
+            .glass-card {
+                padding: 1.2rem;
+                font-size: 0.9rem;
+            }
+            .chapter {
+                min-height: 70vh;
+                padding: 1.5rem 0 2rem;
+            }
+            .letter-box {
+                font-size: 0.9rem;
+                padding: 1.2rem;
+            }
+            .music-btn {
+                bottom: calc(15px + env(safe-area-inset-bottom));
+                right: calc(15px + env(safe-area-inset-right));
+                padding: 8px 14px;
+                gap: 5px;
+            }
+            .music-btn .pulse {
+                width: 5px;
+                height: 5px;
+            }
+            .nav-toggle {
+                width: 44px;
+                height: 44px;
+                top: 15px;
+                right: 15px;
+            }
+            .nav-toggle span {
+                width: 20px;
+                height: 1.5px;
+            }
+            .nav-chapters a {
+                font-size: 1rem;
+                padding: 0.6rem 1rem;
+            }
+            .gift-box {
+                width: 150px;
+                height: 120px;
+            }
+            .gift-ribbon {
+                height: 65px;
+                top: 12px;
+                width: 6px;
+            }
+            .gift-lid {
+                height: 28px;
+            }
+            .scroll-hint {
+                font-size: 0.55rem;
+                letter-spacing: 4px;
+            }
+            .footer-sign {
+                font-size: 0.6rem;
+                letter-spacing: 2px;
+            }
+            .gold-heart {
+                width: 0.9em;
+                height: 0.9em;
+            }
+            .gold-heart-lg {
+                width: 1.4em;
+                height: 1.4em;
+            }
+            .gold-heart-xl {
+                width: 2em;
+                height: 2em;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .glass-card {
+                padding: 1rem;
+                font-size: 0.8rem;
+            }
+            .wish-card {
+                padding: 1rem 0.6rem;
+            }
+            .wish-card h4 {
+                font-size: 0.9rem;
+            }
+            .wish-card p {
+                font-size: 0.7rem;
+            }
         }
     </style>
 </head>
 <body>
+    <!-- Curseur personnalisé (caché sur mobile) -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+
+    <!-- Fond animé -->
+    <div class="bg-animation">
+        <div class="bg-wave"></div>
+        <div class="bg-wave"></div>
+        <div class="bg-wave"></div>
+    </div>
+
     <div class="light-particles" id="particles"></div>
     <div class="grain-overlay"></div>
+
+    <!-- Menu Burger (mobile) -->
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
 
     <div class="site-wrapper">
         <!-- navigation -->
         <nav class="nav-chapters" id="mainNav">
-            <a href="#chapter1"><span class="chapter-number">01</span> Le Commencement</a>
-            <a href="#chapter2"><span class="chapter-number">02</span> Pour Toi</a>
-            <a href="#chapter3"><span class="chapter-number">03</span> 30 Ans</a>
-            <a href="#chapter4"><span class="chapter-number">04</span> Mes Vœux</a>
-            <a href="#chapter5"><span class="chapter-number">05</span> Ma Prière</a>
-            <a href="#chapter6"><span class="chapter-number">06</span> Nous</a>
-            <a href="#chapter7"><span class="chapter-number">07</span> Ton Avenir</a>
-            <a href="#chapter8"><span class="chapter-number">08</span> Ton Cadeau</a>
-            <a href="#chapter9"><span class="chapter-number">09</span> Ma Lettre</a>
-            <a href="#chapter10"><span class="chapter-number">10</span> Anniversaire</a>
+            <a href="#chapter1" data-chapter="1"><span class="chapter-number">01</span> Le Commencement</a>
+            <a href="#chapter2" data-chapter="2"><span class="chapter-number">02</span> Pour Toi</a>
+            <a href="#chapter3" data-chapter="3"><span class="chapter-number">03</span> 30 Ans</a>
+            <a href="#chapter4" data-chapter="4"><span class="chapter-number">04</span> Mes Vœux</a>
+            <a href="#chapter5" data-chapter="5"><span class="chapter-number">05</span> Ma Prière</a>
+            <a href="#chapter6" data-chapter="6"><span class="chapter-number">06</span> Nous</a>
+            <a href="#chapter7" data-chapter="7"><span class="chapter-number">07</span> Ton Avenir</a>
+            <a href="#chapter8" data-chapter="8"><span class="chapter-number">08</span> Ton Cadeau</a>
+            <a href="#chapter9" data-chapter="9"><span class="chapter-number">09</span> Ma Lettre</a>
+            <a href="#chapter10" data-chapter="10"><span class="chapter-number">10</span> Anniversaire</a>
         </nav>
 
         <!-- CHAPTER 1 - Le Commencement -->
         <section id="chapter1" class="chapter visible">
-            <div class="fade-item visible delay-1 serif" style="font-size:1rem; letter-spacing:6px; color:#b7a08b;">23 AOÛT 2026</div>
-            <div class="fade-item visible delay-2" style="font-size:2.2rem; margin:1rem 0; font-family:'Cormorant Garamond', serif; font-weight:300;">JOYEUX 30E ANNIVERSAIRE, MON AMOUR.</div>
-            <div class="fade-item visible delay-3" style="font-size:3.8rem; font-family:'Cormorant Garamond', serif; font-weight:200; letter-spacing:6px;">Smith MKD</div>
-            <div class="fade-item visible delay-4" style="max-width:600px; margin:1.8rem auto; font-weight:200; color:#d4c7ba;">“Aujourd'hui, le monde célèbre le jour où tu es né. Mais moi, je célèbre quelque chose de bien plus personnel… le jour où Dieu a décidé de te mettre sur cette terre.”</div>
+            <div class="fade-item visible delay-1 serif fx-eyebrow" style="color:#b7a08b;">23 AOÛT 2026</div>
+            <div class="fade-item visible delay-2 fx-subtitle" style="margin:1rem 0; font-family:'Cormorant Garamond', serif; font-weight:300;">JOYEUX 30E ANNIVERSAIRE, MON AMOUR.</div>
+            <div class="fade-item visible delay-3 fx-name" style="font-family:'Cormorant Garamond', serif; font-weight:200; text-shadow: 0 0 60px rgba(200, 178, 151, 0.05); display:flex; align-items:center; justify-content:center; gap:0.2em;">
+                Smith <span class="gold-heart gold-heart-lg"></span>
+            </div>
+            <div class="fine-line-thick fade-item visible delay-4"></div>
+            <div class="fade-item visible delay-4" style="max-width:600px; margin:1.8rem auto; font-weight:200; color:#d4c7ba; font-size:1.1rem; line-height:1.6; padding:0 1rem;">“Aujourd'hui, le monde célèbre le jour où tu es né. Mais moi, je célèbre quelque chose de bien plus personnel… le jour où Dieu a décidé de te mettre sur cette terre.”</div>
             <a href="#chapter2" class="btn-enter fade-item visible delay-5">ENTRE DANS MON CŒUR →</a>
             <div class="scroll-hint">Défile lentement… ceci a été fait pour toi.</div>
-            <div style="margin-top:3rem; font-size:0.7rem; color:#5f4f3f; letter-spacing:2px;">Créé avec amour par l'amour de ta vie.</div>
+            <div style="margin-top:3rem; font-size:0.7rem; color:#5f4f3f; letter-spacing:3px; padding:0 1rem;">Créé avec amour par l'amour de ta vie.</div>
         </section>
 
         <!-- CHAPTER 2 - Pour Toi -->
         <section id="chapter2" class="chapter">
-            <h2 class="serif" style="font-size:2.8rem; font-weight:300;">“Pour l'homme que j'aime…”</h2>
+            <h2 class="serif fx-title" style="font-weight:300; padding:0 1rem;">“Pour l'homme que j'aime…”</h2>
             <div class="fine-line"></div>
             <div class="glass-card" style="text-align:left; max-width:700px;">
                 <p class="fade-item">Aujourd'hui n'est pas seulement ton anniversaire.</p>
@@ -427,17 +1116,22 @@
                 <p class="fade-item delay-2">Je célèbre ton cœur, ta force, tes rêves, tes imperfections, ta douceur, ton courage et toutes ces petites choses qui font de toi… <em>toi</em>.</p>
                 <p class="fade-item delay-3">Smith, je veux que tu saches que je suis profondément reconnaissante pour ton existence. Parce que quelque part dans cet immense monde, Dieu t'a créé… et d'une certaine manière, Il a permis à nos chemins de se croiser. Et pour cela, je serai toujours reconnaissante.</p>
             </div>
-            <div style="display:flex; flex-wrap:wrap; gap:0.8rem 2.5rem; justify-content:center; margin:2rem 0; font-size:1.2rem; color:#c8b297; letter-spacing:2px;">
+            <div class="fx-word-line" style="display:flex; flex-wrap:wrap; gap:1rem 3rem; justify-content:center; margin:2.5rem 0; color:#c8b297; padding:0 1rem;">
                 <span class="fade-item delay-1">Ton cœur.</span><span class="fade-item delay-2">Ton sourire.</span><span class="fade-item delay-3">Ta force.</span>
                 <span class="fade-item delay-4">Ton âme.</span><span class="fade-item delay-5">Ta présence.</span><span class="fade-item delay-6">Ton amour.</span>
             </div>
-            <div class="fade-item delay-6 serif-italic" style="font-size:1.8rem; color:#dac5b2;">“Je t'aime. Plus que les mots ne pourront jamais l'expliquer.”</div>
+            <div class="fade-item delay-6 serif-italic fx-quote" style="color:#dac5b2; padding:0 1rem; display:flex; align-items:center; justify-content:center; gap:0.3em; flex-wrap:wrap;">
+                “Je t'aime. Plus que les mots ne pourront jamais l'expliquer.” <span class="gold-heart gold-heart-lg"></span>
+            </div>
         </section>
 
         <!-- CHAPTER 3 - 30 Ans -->
         <section id="chapter3" class="chapter">
             <div class="big-number fade-item">30</div>
-            <div class="serif" style="font-size:1.8rem; letter-spacing:8px; margin-top:-0.5rem;">Trente ans de devenir.</div>
+            <div class="serif fx-subheading" style="margin-top:-0.5rem; color:#d4c7ba; padding:0 1rem; display:flex; align-items:center; justify-content:center; gap:0.3em; flex-wrap:wrap;">
+                Trente ans de devenir <span class="gold-heart gold-heart-lg"></span>
+            </div>
+            <div class="fine-line"></div>
             <div class="glass-card" style="max-width:650px; margin:1.5rem auto;">
                 <p>Mon bébé, bienvenue dans la trentaine. Ce n'est pas juste un autre anniversaire. C'est le début d'une toute nouvelle décennie. Une décennie de croissance. Une décennie de sagesse. Une décennie de construction. Une décennie de devenir. Une décennie de prières exaucées.</p>
                 <p style="margin-top:1rem;">Je prie pour que ces dix prochaines années deviennent les plus belles années de ta vie.</p>
@@ -445,12 +1139,17 @@
             <div class="timeline-numbers fade-item delay-2">
                 <span>30</span> <span style="color:#7f6e5e;">→</span> <span>31</span> <span style="color:#7f6e5e;">→</span> <span>32</span> <span style="color:#7f6e5e;">→</span> <span>35</span> <span style="color:#7f6e5e;">→</span> <span>40</span>
             </div>
-            <div class="fade-item delay-3 serif-italic" style="margin-top:1.5rem;">“Que chaque année te rapproche un peu plus de l'homme que Dieu t'a destiné à être.”</div>
+            <div class="fade-item delay-3 serif-italic fx-quote-sm" style="margin-top:2rem; color:#c8b297; padding:0 1rem; display:flex; align-items:center; justify-content:center; gap:0.3em; flex-wrap:wrap;">
+                “Que chaque année te rapproche un peu plus de l'homme que Dieu t'a destiné à être.” <span class="gold-heart"></span>
+            </div>
         </section>
 
         <!-- CHAPTER 4 - Mes Vœux -->
         <section id="chapter4" class="chapter">
-            <h2 class="serif" style="font-size:2.6rem; font-weight:300;">Mes vœux pour ta prochaine décennie…</h2>
+            <h2 class="serif fx-title" style="font-weight:300; padding:0 1rem; display:flex; align-items:center; justify-content:center; gap:0.3em; flex-wrap:wrap;">
+                Mes vœux pour ta prochaine décennie… <span class="gold-heart gold-heart-lg"></span>
+            </h2>
+            <div class="fine-line"></div>
             <div class="wish-grid">
                 <div class="wish-card fade-item"><h4>PAIX</h4><p>“Que tu connaisses une paix qu'aucune circonstance ne pourra te voler.”</p></div>
                 <div class="wish-card fade-item delay-1"><h4>BUT</h4><p>“Que tu découvres et marches avec confiance dans ton but.”</p></div>
@@ -461,99 +1160,146 @@
                 <div class="wish-card fade-item delay-6"><h4>AMOUR</h4><p>“Que ton cœur soit toujours entouré d'un amour sincère.”</p></div>
                 <div class="wish-card fade-item delay-7"><h4>JOIE</h4><p>“Que tu ries plus, voyages plus, rêves plus grand et vives pleinement.”</p></div>
             </div>
-            <div class="serif-italic" style="font-size:1.6rem; color:#c8b297; margin:1.5rem 0;">“Que ta trentaine soit la décennie où tout commence enfin à avoir du sens.”</div>
+            <div class="serif-italic fade-item delay-8 fx-quote" style="color:#c8b297; margin:1.5rem 0; padding:0 1rem; display:flex; align-items:center; justify-content:center; gap:0.3em; flex-wrap:wrap;">
+                “Que ta trentaine soit la décennie où tout commence enfin à avoir du sens.” <span class="gold-heart gold-heart-lg"></span>
+            </div>
         </section>
 
         <!-- CHAPTER 5 - Ma Prière -->
         <section id="chapter5" class="chapter">
-            <h2 class="serif" style="font-size:2.8rem;">Ma prière pour toi.</h2>
-            <div class="glass-card" style="text-align:left; max-width:700px; background:rgba(10,8,7,0.7); border-left:2px solid #a88d79;">
+            <h2 class="serif fx-title" style="padding:0 1rem; display:flex; align-items:center; justify-content:center; gap:0.3em; flex-wrap:wrap;">
+                Ma prière pour toi. <span class="gold-heart gold-heart-lg"></span>
+            </h2>
+            <div class="fine-line"></div>
+            <div class="glass-card" style="text-align:left; max-width:700px; background:rgba(10,8,7,0.5); border-left:2px solid rgba(168, 141, 121, 0.2);">
                 <p class="fade-item">Seigneur,</p>
                 <p class="fade-item delay-1">Alors que Smith entre dans cette nouvelle décennie, je Te demande de marcher devant lui. Protège ses pas. Protège son cœur. Donne-lui la sagesse. Donne-lui la force. Donne-lui la paix.</p>
                 <p class="fade-item delay-2">Ouvre les portes qui sont pour lui et ferme celles qui ne le sont pas. Restaure ce qui doit être restauré. Guéris ce qui doit être guéri. Fortifie ce qui doit être fortifié.</p>
                 <p class="fade-item delay-3">Bénis le travail de ses mains. Bénis ses rêves. Bénis ses projets. Bénis son avenir.</p>
                 <p class="fade-item delay-4">Et quand il ne verra pas le chemin devant lui, rappelle-lui que Tu es déjà là. Que sa trentaine soit remplie d'alignement divin, de but, de paix, de prospérité et de beaux témoignages. Amen.</p>
             </div>
-            <div class="fade-item delay-5 script" style="font-size:2rem; margin-top:2rem;">“Je prierai toujours pour toi.” ❤️</div>
+            <div class="fade-item delay-5 script fx-script" style="margin-top:2rem; color:#c8b297; display:flex; align-items:center; justify-content:center; gap:0.3em; flex-wrap:wrap;">
+                “Je prierai toujours pour toi.” <span class="gold-heart gold-heart-lg"></span>
+            </div>
         </section>
 
         <!-- CHAPTER 6 - Nous -->
         <section id="chapter6" class="chapter">
-            <h2 class="serif" style="font-size:2.8rem;">Et puis… il y a nous.</h2>
+            <h2 class="serif fx-title" style="padding:0 1rem; display:flex; align-items:center; justify-content:center; gap:0.3em; flex-wrap:wrap;">
+                Et puis… il y a nous. <span class="gold-heart gold-heart-lg"></span>
+            </h2>
+            <div class="fine-line"></div>
             <div class="glass-card" style="max-width:700px;">
                 <p class="fade-item">Je ne sais pas exactement ce que l'avenir nous réserve. Mais je sais que t'aimer a changé quelque chose en moi. Tu es devenu une partie de mon cœur, de mes pensées, de mes prières et de mes rêves.</p>
                 <p class="fade-item delay-1">Je veux rire avec toi. Je veux prier avec toi. Je veux construire avec toi. Je veux rêver avec toi. Je veux célébrer tes victoires. Je veux être à tes côtés dans les saisons difficiles.</p>
                 <p class="fade-item delay-2">Parce que l'amour ne se résume pas aux beaux jours. C'est se choisir l'un l'autre. Encore. Et encore. Et encore.</p>
             </div>
-            <div class="fade-item delay-3" style="font-size:3.2rem; font-family:'Cormorant Garamond', serif; font-weight:200; letter-spacing:6px; margin:1.5rem 0;">“Je te choisis.”</div>
-            <div class="fade-item delay-4 serif-italic">Aujourd'hui. Demain. Et chaque jour que Dieu nous accordera.</div>
+            <div class="fade-item delay-3 fx-display" style="font-family:'Cormorant Garamond', serif; font-weight:200; margin:2rem 0; text-shadow: 0 0 60px rgba(200, 178, 151, 0.03); padding:0 1rem; display:flex; align-items:center; justify-content:center; gap:0.3em; flex-wrap:wrap;">
+                “Je te choisis.” <span class="gold-heart gold-heart-xl"></span>
+            </div>
+            <div class="fade-item delay-4 serif-italic" style="font-size:1.4rem; padding:0 1rem; display:flex; align-items:center; justify-content:center; gap:0.3em; flex-wrap:wrap;">
+                Aujourd'hui. Demain. Et chaque jour que Dieu nous accordera. <span class="gold-heart"></span>
+            </div>
         </section>
 
         <!-- CHAPTER 7 - Ton Avenir -->
         <section id="chapter7" class="chapter">
-            <h2 class="serif" style="font-size:2.6rem;">J'espère pouvoir en être témoin.</h2>
-            <div style="display:flex; flex-wrap:wrap; gap:0.8rem 2.5rem; justify-content:center; margin:1.8rem 0; color:#c8b297; font-size:1.1rem; letter-spacing:1px;">
+            <h2 class="serif fx-title" style="padding:0 1rem; display:flex; align-items:center; justify-content:center; gap:0.3em; flex-wrap:wrap;">
+                J'espère pouvoir en être témoin. <span class="gold-heart gold-heart-lg"></span>
+            </h2>
+            <div class="fine-line"></div>
+            <div class="fx-word-line" style="display:flex; flex-wrap:wrap; gap:1rem 3rem; justify-content:center; margin:2rem 0; color:#c8b297; padding:0 1rem;">
                 <span class="fade-item">Tes victoires.</span><span class="fade-item delay-1">Tes rêves qui se réalisent.</span><span class="fade-item delay-2">Tes voyages.</span>
                 <span class="fade-item delay-3">Tes projets.</span><span class="fade-item delay-4">Ton rire.</span><span class="fade-item delay-5">Tes accomplissements.</span>
                 <span class="fade-item delay-6">Tes jours paisibles.</span><span class="fade-item delay-7">Tes moments de folie.</span><span class="fade-item delay-8">Tes prières qui deviennent témoignages.</span>
             </div>
-            <div class="fade-item delay-9" style="max-width:600px; margin:1.5rem auto; font-weight:200;">“J'espère être là quand tu regarderas en arrière sur ta trentaine et que tu réaliseras le chemin parcouru.”</div>
-            <div class="fade-item delay-10 serif-italic" style="font-size:1.4rem;">“Et si Dieu le permet… j'espère pouvoir célébrer encore beaucoup d'anniversaires avec toi.”</div>
+            <div class="fade-item delay-9" style="max-width:600px; margin:1.5rem auto; font-weight:200; font-size:1.1rem; color:#d4c7ba; padding:0 1rem;">“J'espère être là quand tu regarderas en arrière sur ta trentaine et que tu réaliseras le chemin parcouru.”</div>
+            <div class="fade-item delay-10 serif-italic" style="font-size:1.5rem; color:#c8b297; padding:0 1rem; display:flex; align-items:center; justify-content:center; gap:0.3em; flex-wrap:wrap;">
+                “Et si Dieu le permet… j'espère pouvoir célébrer encore beaucoup d'anniversaires avec toi.” <span class="gold-heart gold-heart-lg"></span>
+            </div>
         </section>
 
         <!-- CHAPTER 8 - Ton Cadeau -->
         <section id="chapter8" class="chapter">
-            <h2 class="serif" style="font-size:2.8rem;">Et oui… j'ai quelque chose pour toi.</h2>
-            <div class="fade-item" style="font-size:1.4rem;">“Mon bébé, j'arrive avec ton cadeau.”</div>
-            <div class="gift-box" id="giftBox">
+            <h2 class="serif fx-title" style="padding:0 1rem; display:flex; align-items:center; justify-content:center; gap:0.3em; flex-wrap:wrap;">
+                Et oui… j'ai quelque chose pour toi. <span class="gold-heart gold-heart-lg"></span>
+            </h2>
+            <div class="fine-line"></div>
+            <div class="fade-item" style="font-size:1.5rem; color:#d4c7ba; padding:0 1rem;">“Mon bébé, j'arrive avec ton cadeau.”</div>
+            <div class="gift-box" id="giftBox" onclick="openGift()">
                 <div class="gift-lid"></div>
                 <div class="gift-ribbon"></div>
             </div>
-            <div class="fade-item delay-1" style="max-width:600px;">“Ce n'est pas qu'un simple cadeau… C'est un petit morceau de mon amour pour toi.”</div>
-            <div class="fade-item delay-2" style="max-width:600px; margin-top:1.5rem; font-weight:200;">“Parce que même si aucun cadeau matériel ne pourrait jamais exprimer pleinement ce que tu représentes pour moi, je voulais mettre quelque chose entre tes mains et te dire : ‘J'ai pensé à toi. J'ai choisi ceci pour toi. Je voulais te faire sourire.’ ❤️”</div>
-            <button class="btn-enter" style="margin-top:1rem;" onclick="openGift()">Ouvrir le cadeau</button>
+            <div class="fade-item delay-1" style="max-width:600px; color:#c8b297; font-style:italic; padding:0 1rem;">“Ce n'est pas qu'un simple cadeau… C'est un petit morceau de mon amour pour toi.”</div>
+            <div class="fade-item delay-2" style="max-width:600px; margin-top:1.5rem; font-weight:200; color:#d4c7ba; font-size:0.95rem; padding:0 1rem; display:flex; align-items:center; justify-content:center; gap:0.3em; flex-wrap:wrap;">
+                “Parce que même si aucun cadeau matériel ne pourrait jamais exprimer pleinement ce que tu représentes pour moi, je voulais mettre quelque chose entre tes mains et te dire : ‘J'ai pensé à toi. J'ai choisi ceci pour toi. Je voulais te faire sourire.’ <span class="gold-heart gold-heart-lg"></span>”
+            </div>
+            <button class="btn-enter" style="margin-top:1.5rem;" onclick="openGift()">Ouvrir le cadeau</button>
         </section>
 
         <!-- CHAPTER 9 - Ma Lettre -->
         <section id="chapter9" class="chapter">
-            <h2 class="serif" style="font-size:2.6rem;">Une lettre de l'amour de ta vie.</h2>
+            <h2 class="serif fx-title" style="padding:0 1rem; display:flex; align-items:center; justify-content:center; gap:0.3em; flex-wrap:wrap;">
+                Une lettre de l'amour de ta vie. <span class="gold-heart gold-heart-lg"></span>
+            </h2>
+            <div class="fine-line"></div>
             <div class="letter-box">
                 <p class="fade-item">Mon amour,</p>
                 <p class="fade-item delay-1">Si tu te demandes un jour combien tu comptes pour moi, j'espère que tu reviendras sur cette page. J'espère que tu te souviendras qu'il y a quelqu'un qui croit en toi. Quelqu'un qui prie pour toi. Quelqu'un qui veut te voir gagner. Quelqu'un qui veut te voir heureux. Quelqu'un qui veut te voir devenir tout ce que Dieu t'a créé pour être.</p>
                 <p class="fade-item delay-2">Je t'aime dans les beaux moments. Je t'aime dans les moments compliqués. Je t'aime quand tout a du sens. Et je t'aime quand la vie semble confuse.</p>
                 <p class="fade-item delay-3">Tu n'as pas besoin d'être parfait pour que je t'aime. Tu as juste besoin d'être toi. Et Smith… tu es assez. Plus qu'assez. Tu es aimé. Profondément. Vraiment. Complètement.</p>
-                <div class="script-sign fade-item delay-4">Souviens-toi toujours de cela.</div>
+                <div class="script-sign fade-item delay-4" style="display:flex; align-items:center; justify-content:flex-end; gap:0.3em;">
+                    Souviens-toi toujours de cela. <span class="gold-heart gold-heart-lg"></span>
+                </div>
             </div>
         </section>
 
         <!-- CHAPTER 10 - Anniversaire -->
         <section id="chapter10" class="chapter">
-            <div style="position:relative; z-index:2;">
+            <div style="position:relative; z-index:2; padding:0 1rem;">
                 <div class="big-number fade-item">30</div>
-                <div class="fade-item delay-1" style="font-size:2.6rem; font-family:'Cormorant Garamond', serif; font-weight:300; letter-spacing:6px;">JOYEUX ANNIVERSAIRE, MON AMOUR.</div>
-                <div class="fade-item delay-2" style="letter-spacing:6px; color:#b7a08b;">23 • 08 • 2026</div>
+                <div class="fade-item delay-1 fx-display-sm" style="font-family:'Cormorant Garamond', serif; font-weight:300; margin-top:-0.5rem; display:flex; align-items:center; justify-content:center; gap:0.3em; flex-wrap:wrap;">
+                    JOYEUX ANNIVERSAIRE, MON AMOUR. <span class="gold-heart gold-heart-xl"></span>
+                </div>
+                <div class="fade-item delay-2 fx-eyebrow" style="color:#b7a08b;">23 • 08 • 2026</div>
+                <div class="fine-line"></div>
                 <div class="glass-card fade-item delay-3" style="max-width:680px; margin:1.8rem auto;">
                     <p>Joyeux 30e anniversaire, mon bébé. Que ce nouveau chapitre t'apporte tout ce que ton cœur a prié en silence. Que Dieu te protège. Qu'Il te guide. Qu'Il te bénisse. Qu'Il t'élève. Qu'Il te donne la paix. Qu'Il te donne la joie. Et que cette décennie devienne une histoire dont tu seras fier de parler.</p>
                 </div>
-                <div class="fade-item delay-4" style="font-size:2.2rem; letter-spacing:4px;">TU ES AIMÉ.</div>
-                <div class="fade-item delay-5" style="font-size:2rem; letter-spacing:3px; color:#c8b297;">TU ES CHOISI.</div>
-                <div class="fade-item delay-6" style="font-size:2rem; letter-spacing:3px; color:#b7a08b;">TU ES BÉNI.</div>
-                <div class="fade-item delay-7" style="font-size:2.4rem; font-family:'Cormorant Garamond', serif; letter-spacing:6px; margin:1.2rem 0;">TU ES MON AMOUR. ❤️</div>
-                <div class="fade-item delay-8 script" style="font-size:2.2rem;">Joyeux Anniversaire, Smith.</div>
-                <div class="fade-item delay-9" style="font-weight:200;">De la femme qui t'aime plus que les mots ne peuvent le dire…</div>
-                <div class="fade-item delay-10 script" style="font-size:2rem; margin-top:0.5rem;">L'amour de ta vie. ❤️‍🔥</div>
-                <div class="fade-item delay-11 serif-italic" style="font-size:1.6rem; margin-top:1rem;">“Je t'aime. Toujours.”</div>
+                <div class="fade-item delay-4 fx-display-sm" style="text-shadow: 0 0 40px rgba(200, 178, 151, 0.02); display:flex; align-items:center; justify-content:center; gap:0.3em; flex-wrap:wrap;">
+                    TU ES AIMÉ. <span class="gold-heart gold-heart-lg"></span>
+                </div>
+                <div class="fade-item delay-5 fx-display-sm" style="color:#c8b297;">TU ES CHOISI.</div>
+                <div class="fade-item delay-6 fx-display-sm" style="color:#b7a08b;">TU ES BÉNI.</div>
+                <div class="fade-item delay-7 fx-display-sm" style="font-family:'Cormorant Garamond', serif; margin:1.5rem 0; text-shadow: 0 0 60px rgba(200, 178, 151, 0.03); display:flex; align-items:center; justify-content:center; gap:0.3em; flex-wrap:wrap;">
+                    TU ES MON AMOUR. <span class="gold-heart gold-heart-xl"></span>
+                </div>
+                <div class="fine-line"></div>
+                <div class="fade-item delay-8 script fx-script" style="color:#c8b297; display:flex; align-items:center; justify-content:center; gap:0.3em; flex-wrap:wrap;">
+                    Joyeux Anniversaire, Smith. <span class="gold-heart gold-heart-lg"></span>
+                </div>
+                <div class="fade-item delay-9" style="font-weight:200; color:#d4c7ba; font-size:1.1rem;">De la femme qui t'aime plus que les mots ne peuvent le dire…</div>
+                <div class="fade-item delay-10 script fx-script" style="margin-top:0.5rem; color:#dac5b2; display:flex; align-items:center; justify-content:center; gap:0.3em; flex-wrap:wrap;">
+                    L'amour de ta vie. <span class="gold-heart gold-heart-xl"></span>
+                </div>
+                <div class="fade-item delay-11 serif-italic fx-quote" style="margin-top:1rem; color:#c8b297; display:flex; align-items:center; justify-content:center; gap:0.3em; flex-wrap:wrap;">
+                    “Je t'aime. Toujours.” <span class="gold-heart gold-heart-lg"></span>
+                </div>
             </div>
         </section>
 
         <div class="footer-sign">
-            Fait avec tout mon amour, par l'amour de ta vie. ❤️‍🔥<br>
+            Fait avec tout mon amour, par l'amour de ta vie. <span class="gold-heart"></span><br>
             Joyeux 30e Anniversaire, Smith. 23 Août 2026.
         </div>
     </div>
 
     <!-- musique button -->
-    <button class="music-btn" id="musicBtn">♫ Jouer notre chanson</button>
+    <button class="music-btn" id="musicBtn">
+        <span class="pulse"></span>
+        <span id="musicLabel">Jouer notre chanson</span>
+        <span class="gold-heart" style="width:0.7em;height:0.7em;"></span>
+    </button>
     
     <!-- Votre fichier love.mp3 -->
     <audio id="bgMusic" loop preload="auto">
@@ -562,162 +1308,234 @@
 
     <script>
         // ============================================
-        // 0. FORCER LE SCROLL EN HAUT AU CHARGEMENT
+        // 0. MENU BURGER (mobile)
         // ============================================
-        window.addEventListener('load', function() {
-            // Remonter tout en haut de la page
-            window.scrollTo({ top: 0, behavior: 'instant' });
-            // Forcer le focus sur le début
-            document.documentElement.scrollTop = 0;
-            document.body.scrollTop = 0;
-            
-            // Lancer les confettis
-            launchConfetti(120, 4000);
+        const navToggle = document.getElementById('navToggle');
+        const mainNav = document.getElementById('mainNav');
+        let menuOpen = false;
+
+        navToggle.addEventListener('click', function(e) {
+            e.stopPropagation();
+            menuOpen = !menuOpen;
+            this.classList.toggle('active');
+            mainNav.classList.toggle('open');
+            document.body.style.overflow = menuOpen ? 'hidden' : '';
+        });
+
+        document.querySelectorAll('.nav-chapters a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuOpen = false;
+                navToggle.classList.remove('active');
+                mainNav.classList.remove('open');
+                document.body.style.overflow = '';
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (menuOpen && !mainNav.contains(e.target) && !navToggle.contains(e.target)) {
+                menuOpen = false;
+                navToggle.classList.remove('active');
+                mainNav.classList.remove('open');
+                document.body.style.overflow = '';
+            }
         });
 
         // ============================================
-        // 1. CONFETTIS
+        // 1. CURSEUR PERSONNALISÉ
+        // ============================================
+        const cursorGlow = document.getElementById('cursorGlow');
+        const cursorDot = document.getElementById('cursorDot');
+        let mouseX = 0, mouseY = 0;
+        let glowX = 0, glowY = 0;
+
+        if (window.innerWidth > 768) {
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                cursorDot.style.left = mouseX + 'px';
+                cursorDot.style.top = mouseY + 'px';
+                
+                glowX += (mouseX - glowX) * 0.08;
+                glowY += (mouseY - glowY) * 0.08;
+                cursorGlow.style.left = glowX + 'px';
+                cursorGlow.style.top = glowY + 'px';
+            });
+
+            document.querySelectorAll('a, button, .btn-enter, .gift-box, .wish-card').forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursorDot.classList.add('active');
+                    cursorGlow.style.width = '400px';
+                    cursorGlow.style.height = '400px';
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursorDot.classList.remove('active');
+                    cursorGlow.style.width = '300px';
+                    cursorGlow.style.height = '300px';
+                });
+            });
+        }
+
+        // ============================================
+        // 2. FORCER LE SCROLL EN HAUT
+        // ============================================
+        window.addEventListener('load', function() {
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            document.documentElement.scrollTop = 0;
+            document.body.scrollTop = 0;
+            launchConfetti(80, 3000);
+        });
+
+        // ============================================
+        // 3. CONFETTIS
         // ============================================
         function launchConfetti(count = 120, duration = 4000) {
+            const isMobile = window.innerWidth < 768;
+            const finalCount = isMobile ? Math.floor(count * 0.6) : count;
+            
             const container = document.createElement('div');
             container.className = 'confetti-container';
             document.body.appendChild(container);
-            const colors = ['#c8b297', '#dac5b2', '#a88d79', '#b7a08b', '#f0e1d2', '#a5453a', '#e6d5c0'];
-            for (let i = 0; i < count; i++) {
+            const colors = ['#c8b297', '#dac5b2', '#a88d79', '#b7a08b', '#f0e1d2', '#a5453a', '#e6d5c0', '#d4c7ba'];
+            for (let i = 0; i < finalCount; i++) {
                 const piece = document.createElement('div');
                 piece.className = 'confetti-piece';
                 piece.style.left = Math.random() * 100 + '%';
                 piece.style.background = colors[Math.floor(Math.random() * colors.length)];
-                piece.style.width = (4 + Math.random() * 8) + 'px';
-                piece.style.height = (4 + Math.random() * 8) + 'px';
-                piece.style.animationDuration = (3 + Math.random() * 5) + 's';
+                const size = isMobile ? (3 + Math.random() * 6) : (4 + Math.random() * 10);
+                piece.style.width = size + 'px';
+                piece.style.height = size + 'px';
+                piece.style.animationDuration = (4 + Math.random() * 5) + 's';
                 piece.style.animationDelay = (Math.random() * 1.5) + 's';
                 piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '1px';
                 container.appendChild(piece);
             }
-            setTimeout(() => container.remove(), duration + 1500);
+            setTimeout(() => container.remove(), duration + 2000);
         }
 
         // ============================================
-        // 2. INTERSECTION OBSERVER (fade-in des chapitres)
+        // 4. INTERSECTION OBSERVER
         // ============================================
         const chapters = document.querySelectorAll('.chapter');
+        const observerOptions = {
+            threshold: window.innerWidth < 768 ? 0.1 : 0.15,
+            rootMargin: '0px 0px -30px 0px'
+        };
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
                     const items = entry.target.querySelectorAll('.fade-item');
                     items.forEach((el, idx) => {
-                        setTimeout(() => el.classList.add('visible'), 120 * idx);
+                        const delay = window.innerWidth < 768 ? 100 : 150;
+                        setTimeout(() => el.classList.add('visible'), delay * idx);
                     });
                 }
             });
-        }, { threshold: 0.2, rootMargin: '0px 0px -50px 0px' });
+        }, observerOptions);
         chapters.forEach(ch => observer.observe(ch));
 
         // ============================================
-        // 3. GIFT BOX
+        // 5. GIFT BOX
         // ============================================
         function openGift() {
             const box = document.getElementById('giftBox');
             box.classList.toggle('open');
-        }
-
-        // ============================================
-        // 4. MUSIQUE - LECTURE AUTOMATIQUE AMÉLIORÉE 🎵
-        // ============================================
-        const musicBtn = document.getElementById('musicBtn');
-        const audio = document.getElementById('bgMusic');
-        let isPlaying = false;
-
-        // Fonction pour lancer la musique
-        function startMusic() {
-            if (!isPlaying) {
-                audio.play().then(() => {
-                    musicBtn.textContent = '♫ Pause';
-                    isPlaying = true;
-                }).catch(() => {
-                    // Silencieux - on laisse l'utilisateur cliquer
-                });
+            if (box.classList.contains('open')) {
+                const isMobile = window.innerWidth < 768;
+                launchConfetti(isMobile ? 40 : 60, 2000);
             }
         }
 
-        // ✅ La musique démarre au PREMIER CLIC n'importe où sur la page
+        // ============================================
+        // 6. MUSIQUE
+        // ============================================
+        const musicBtn = document.getElementById('musicBtn');
+        const musicLabel = document.getElementById('musicLabel');
+        const audio = document.getElementById('bgMusic');
+        let isPlaying = false;
+
+        function startMusic() {
+            if (!isPlaying) {
+                audio.play().then(() => {
+                    musicLabel.textContent = 'Pause';
+                    isPlaying = true;
+                }).catch(() => {});
+            }
+        }
+
         document.addEventListener('click', startMusic, { once: true });
-
-        // ✅ La musique démarre aussi au premier scroll (si l'utilisateur scroll avant de cliquer)
         document.addEventListener('scroll', startMusic, { once: true });
-
-        // ✅ La musique démarre aussi au premier toucher (mobile)
         document.addEventListener('touchstart', startMusic, { once: true });
 
-        // Le bouton permet de mettre en pause / reprendre
         musicBtn.addEventListener('click', function(e) {
-            e.stopPropagation(); // Évite les conflits
+            e.stopPropagation();
             if (isPlaying) {
                 audio.pause();
-                musicBtn.textContent = '♫ Jouer notre chanson';
+                musicLabel.textContent = 'Jouer notre chanson';
                 isPlaying = false;
             } else {
                 audio.play().catch(() => {
                     alert("Le fichier love.mp3 est introuvable. Vérifiez qu'il est bien dans le même dossier que index.html.");
                 });
-                musicBtn.textContent = '♫ Pause';
+                musicLabel.textContent = 'Pause';
                 isPlaying = true;
             }
         });
 
         // ============================================
-        // 5. CONFETTIS À LA FIN
+        // 7. CONFETTIS À LA FIN
         // ============================================
         let confettiLaunched = false;
         const lastChapter = document.getElementById('chapter10');
         const confettiObserver = new IntersectionObserver((entries) => {
             if (entries[0].isIntersecting && !confettiLaunched) {
-                launchConfetti(150, 5000);
+                const isMobile = window.innerWidth < 768;
+                launchConfetti(isMobile ? 100 : 180, 5000);
                 confettiLaunched = true;
             }
-        }, { threshold: 0.3 });
+        }, { threshold: 0.2 });
         if (lastChapter) confettiObserver.observe(lastChapter);
 
         // ============================================
-        // 6. NAVIGATION SMOOTH
-        // ============================================
-        document.querySelectorAll('.nav-chapters a').forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                const target = document.querySelector(link.getAttribute('href'));
-                if (target) target.scrollIntoView({ behavior: 'smooth' });
-            });
-        });
-
-        // ============================================
-        // 7. PARTICULES (light leaks)
+        // 9. PARTICULES
         // ============================================
         (function createParticles() {
             const container = document.getElementById('particles');
-            for (let i = 0; i < 18; i++) {
+            const isMobile = window.innerWidth < 768;
+            const count = isMobile ? 12 : 30;
+            
+            for (let i = 0; i < count; i++) {
                 const dot = document.createElement('div');
                 dot.style.position = 'absolute';
-                dot.style.width = (2 + Math.random() * 5) + 'px';
+                const size = isMobile ? (1 + Math.random() * 4) : (2 + Math.random() * 6);
+                dot.style.width = size + 'px';
                 dot.style.height = dot.style.width;
-                dot.style.background = 'rgba(200, 178, 151, 0.08)';
+                dot.style.background = 'rgba(200, 178, 151, 0.06)';
                 dot.style.borderRadius = '50%';
                 dot.style.left = Math.random() * 100 + '%';
                 dot.style.top = Math.random() * 100 + '%';
-                dot.style.filter = 'blur(6px)';
-                dot.style.animation = 'floatParticle ' + (10 + Math.random() * 20) + 's infinite alternate ease-in-out';
+                dot.style.filter = 'blur(4px)';
+                dot.style.animation = 'floatParticle ' + (12 + Math.random() * 25) + 's infinite alternate ease-in-out';
                 container.appendChild(dot);
             }
             const style = document.createElement('style');
             style.textContent = `
                 @keyframes floatParticle {
-                    0% { transform: translate(0,0) scale(1); opacity:0.15; }
-                    100% { transform: translate(${Math.random()*60-30}px, ${Math.random()*60-30}px) scale(1.8); opacity:0.4; }
+                    0% { transform: translate(0,0) scale(1); opacity:0.1; }
+                    100% { transform: translate(${Math.random()*60-30}px, ${Math.random()*60-30}px) scale(2.5); opacity:0.5; }
                 }
             `;
             document.head.appendChild(style);
         })();
+
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                const isMobile = window.innerWidth < 768;
+                observerOptions.threshold = isMobile ? 0.1 : 0.15;
+            }, 250);
+        });
     </script>
 </body>
 </html>
