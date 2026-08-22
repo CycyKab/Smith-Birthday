@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Pour Mon Amour, Smith — Chapitre 30</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Petit+Formal+Script&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background: #0b0a0a;
+            color: #f2ede7;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+        ::-webkit-scrollbar { width: 2px; }
+        ::-webkit-scrollbar-track { background: #1a1717; }
+        ::-webkit-scrollbar-thumb { background: #8a7a6a; border-radius: 10px; }
+
+        .site-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+            position: relative;
+        }
+
+        /* --- navigation élégante --- */
+        .nav-chapters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem 1.8rem;
+            padding: 2rem 0 1.5rem;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(255, 245, 235, 0.08);
+            margin-bottom: 2.5rem;
+        }
+        .nav-chapters a {
+            color: #b7a99a;
+            text-decoration: none;
+            transition: 0.3s ease;
+            font-weight: 300;
+            padding: 0.2rem 0.2rem;
+            border-bottom: 1px solid transparent;
+        }
+        .nav-chapters a:hover {
+            color: #f0e1d2;
+            border-bottom: 1px solid #b7a08b;
+        }
+        .nav-chapters .chapter-number {
+            color: #7f6e5e;
+            margin-right: 4px;
+            font-weight: 200;
+        }
+
+        /* --- sections / pages --- */
+        .chapter {
+            min-height: 80vh;
+            padding: 2rem 0 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease, transform 1s ease;
+            border-bottom: 1px solid rgba(255, 245, 235, 0.04);
+            scroll-margin-top: 80px;
+        }
+        .chapter.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* typographie */
+        h1, h2, h3, .serif {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            letter-spacing: 3px;
+        }
+        .serif-italic {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-weight: 300;
+        }
+        .script {
+            font-family: 'Petit Formal Script', cursive;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        .spaced {
+            letter-spacing: 6px;
+            text-transform: uppercase;
+        }
+        .gold-text { color: #c8b297; }
+        .bordeaux-text { color: #a5453a; }
+        .fine-line {
+            width: 60px;
+            height: 1px;
+            background: #8a7a6a;
+            margin: 1.2rem auto;
+        }
+
+        .btn-enter {
+            display: inline-block;
+            margin-top: 2.5rem;
+            padding: 0.9rem 2.8rem;
+            border: 1px solid #b7a08b;
+            color: #f2ede7;
+            text-decoration: none;
+            letter-spacing: 5px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            transition: 0.4s ease;
+            background: transparent;
+            backdrop-filter: blur(2px);
+            cursor: pointer;
+        }
+        .btn-enter:hover {
+            background: rgba(183, 160, 139, 0.08);
+            border-color: #dac5b2;
+            box-shadow: 0 0 30px rgba(200, 178, 151, 0.06);
+        }
+
+        /* glassmorphism subtil */
+        .glass-card {
+            background: rgba(20, 17, 16, 0.5);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 245, 235, 0.06);
+            padding: 2rem 2.5rem;
+            border-radius: 4px;
+            max-width: 780px;
+            margin: 0 auto;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+        }
+
+        /* animations progressives */
+        .fade-item {
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 1.2s ease, transform 1.2s ease;
+        }
+        .fade-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.3s; }
+        .delay-3 { transition-delay: 0.6s; }
+        .delay-4 { transition-delay: 0.9s; }
+        .delay-5 { transition-delay: 1.2s; }
+        .delay-6 { transition-delay: 1.5s; }
+        .delay-7 { transition-delay: 1.8s; }
+        .delay-8 { transition-delay: 2.1s; }
+        .delay-9 { transition-delay: 2.4s; }
+        .delay-10 { transition-delay: 2.7s; }
+        .delay-11 { transition-delay: 3.0s; }
+
+        /* particules / lumière */
+        .light-particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .grain-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MDAiIGhlaWdodD0iNTAwIj48ZmlsdGVyIGlkPSJmIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjc1IiBudW1PY3RhdmVzPSI0IiAvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iNTAwIiBmaWx0ZXI9InVybCgjZikiIG9wYWNpdHk9IjAuMDYiIC8+PC9zdmc+');
+            opacity: 0.2;
+            z-index: 1;
+            mix-blend-mode: overlay;
+        }
+
+        /* page spécifique */
+        .big-number {
+            font-size: 11rem;
+            font-weight: 200;
+            line-height: 1;
+            font-family: 'Cormorant Garamond', serif;
+            color: #dac5b2;
+            text-shadow: 0 0 60px rgba(200, 178, 151, 0.08);
+        }
+        .timeline-numbers {
+            display: flex;
+            gap: 0.8rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            font-size: 2.2rem;
+            font-weight: 200;
+            color: #b7a08b;
+            letter-spacing: 6px;
+        }
+
+        /* cartes wishes */
+        .wish-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.8rem;
+            width: 100%;
+            max-width: 900px;
+            margin: 2rem auto;
+        }
+        .wish-card {
+            background: rgba(20, 17, 16, 0.4);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 245, 235, 0.04);
+            padding: 1.6rem 1rem;
+            border-radius: 2px;
+            transition: 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .wish-card:hover {
+            border-color: #a88d79;
+            background: rgba(30, 25, 22, 0.6);
+        }
+        .wish-card h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            letter-spacing: 4px;
+            color: #dac5b2;
+            margin-bottom: 0.6rem;
+            font-size: 1.2rem;
+        }
+        .wish-card p {
+            font-size: 0.85rem;
+            color: #d4c7ba;
+            font-weight: 200;
+            line-height: 1.4;
+        }
+
+        /* lettre manuscrite */
+        .letter-box {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+            background: rgba(15, 13, 12, 0.6);
+            backdrop-filter: blur(3px);
+            border-left: 2px solid #7f6e5e;
+            border-right: 2px solid #7f6e5e;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: #e7dbd0;
+            text-align: left;
+        }
+        .letter-box .script-sign {
+            font-family: 'Petit Formal Script', cursive;
+            font-size: 1.6rem;
+            margin-top: 1.5rem;
+            color: #c8b297;
+        }
+
+        /* gift box animation */
+        .gift-box {
+            width: 180px;
+            height: 140px;
+            margin: 2rem auto;
+            background: #1f1a17;
+            border: 1px solid #5f4f3f;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            transition: all 1.2s ease;
+        }
+        .gift-box.open {
+            background: #2a221e;
+            border-color: #b7a08b;
+            box-shadow: 0 0 80px rgba(200, 178, 151, 0.08);
+        }
+        .gift-lid {
+            width: 100%;
+            height: 30px;
+            background: #2f2722;
+            border-bottom: 1px solid #5f4f3f;
+            transition: 1s ease;
+            transform-origin: top;
+        }
+        .gift-box.open .gift-lid {
+            transform: rotateX(90deg);
+            opacity: 0.4;
+        }
+        .gift-ribbon {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 80px;
+            background: #a5453a;
+        }
+        .gift-box.open .gift-ribbon { background: #b85a4a; }
+
+        /* confettis élégants */
+        .confetti-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            overflow: hidden;
+        }
+        .confetti-piece {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            opacity: 0.6;
+            background: #c8b297;
+            border-radius: 1px;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 0.3; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* musique button */
+        .music-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(15, 13, 12, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid #5f4f3f;
+            color: #d4c7ba;
+            padding: 10px 16px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            z-index: 100;
+            transition: 0.3s;
+        }
+        .music-btn:hover {
+            border-color: #b7a08b;
+            background: rgba(30, 25, 22, 0.8);
+        }
+
+        /* scroll indicator */
+        .scroll-hint {
+            font-size: 0.7rem;
+            color: #5f4f3f;
+            letter-spacing: 4px;
+            margin-top: 3rem;
+            font-weight: 200;
+            text-transform: uppercase;
+        }
+        .footer-sign {
+            margin-top: 4rem;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            color: #5f4f3f;
+            border-top: 1px solid rgba(255,245,235,0.03);
+            padding-top: 2rem;
+            text-align: center;
+        }
+
+        @media (max-width: 700px) {
+            .nav-chapters { gap: 0.3rem 0.8rem; font-size: 0.6rem; }
+            .big-number { font-size: 6rem; }
+            .glass-card { padding: 1.5rem; }
+            .letter-box { font-size: 1rem; padding: 1.5rem; }
+            .wish-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+            .chapter { min-height: 70vh; padding: 1.5rem 0; }
+        }
+        @media (max-width: 480px) {
+            .wish-grid { grid-template-columns: 1fr; }
+            .nav-chapters { flex-direction: column; align-items: center; gap: 0.2rem; }
+            .big-number { font-size: 4rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="light-particles" id="particles"></div>
+    <div class="grain-overlay"></div>
+
+    <div class="site-wrapper">
+        <!-- navigation -->
+        <nav class="nav-chapters" id="mainNav">
+            <a href="#chapter1"><span class="chapter-number">01</span> Le Commencement</a>
+            <a href="#chapter2"><span class="chapter-number">02</span> Pour Toi</a>
+            <a href="#chapter3"><span class="chapter-number">03</span> 30 Ans</a>
+            <a href="#chapter4"><span class="chapter-number">04</span> Mes Vœux</a>
+            <a href="#chapter5"><span class="chapter-number">05</span> Ma Prière</a>
+            <a href="#chapter6"><span class="chapter-number">06</span> Nous</a>
+            <a href="#chapter7"><span class="chapter-number">07</span> Ton Avenir</a>
+            <a href="#chapter8"><span class="chapter-number">08</span> Ton Cadeau</a>
+            <a href="#chapter9"><span class="chapter-number">09</span> Ma Lettre</a>
+            <a href="#chapter10"><span class="chapter-number">10</span> Anniversaire</a>
+        </nav>
+
+        <!-- CHAPTER 1 - Le Commencement -->
+        <section id="chapter1" class="chapter visible">
+            <div class="fade-item visible delay-1 serif" style="font-size:1rem; letter-spacing:6px; color:#b7a08b;">23 AOÛT 2026</div>
+            <div class="fade-item visible delay-2" style="font-size:2.2rem; margin:1rem 0; font-family:'Cormorant Garamond', serif; font-weight:300;">JOYEUX 30E ANNIVERSAIRE, MON AMOUR.</div>
+            <div class="fade-item visible delay-3" style="font-size:3.8rem; font-family:'Cormorant Garamond', serif; font-weight:200; letter-spacing:6px;">Smith ❤️</div>
+            <div class="fade-item visible delay-4" style="max-width:600px; margin:1.8rem auto; font-weight:200; color:#d4c7ba;">“Aujourd'hui, le monde célèbre le jour où tu es né. Mais moi, je célèbre quelque chose de bien plus personnel… le jour où Dieu a décidé de te mettre sur cette terre.”</div>
+            <a href="#chapter2" class="btn-enter fade-item visible delay-5">ENTRE DANS MON CŒUR →</a>
+            <div class="scroll-hint">Défile lentement… ceci a été fait pour toi.</div>
+            <div style="margin-top:3rem; font-size:0.7rem; color:#5f4f3f; letter-spacing:2px;">Créé avec amour par l'amour de ta vie.</div>
+        </section>
+
+        <!-- CHAPTER 2 - Pour Toi -->
+        <section id="chapter2" class="chapter">
+            <h2 class="serif" style="font-size:2.8rem; font-weight:300;">“Pour l'homme que j'aime…”</h2>
+            <div class="fine-line"></div>
+            <div class="glass-card" style="text-align:left; max-width:700px;">
+                <p class="fade-item">Aujourd'hui n'est pas seulement ton anniversaire.</p>
+                <p class="fade-item delay-1">Aujourd'hui, je célèbre <em>toi</em>. L'homme que tu es. Celui que tu as été. Et surtout, celui que tu deviens.</p>
+                <p class="fade-item delay-2">Je célèbre ton cœur, ta force, tes rêves, tes imperfections, ta douceur, ton courage et toutes ces petites choses qui font de toi… <em>toi</em>.</p>
+                <p class="fade-item delay-3">Smith, je veux que tu saches que je suis profondément reconnaissante pour ton existence. Parce que quelque part dans cet immense monde, Dieu t'a créé… et d'une certaine manière, Il a permis à nos chemins de se croiser. Et pour cela, je serai toujours reconnaissante.</p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.8rem 2.5rem; justify-content:center; margin:2rem 0; font-size:1.2rem; color:#c8b297; letter-spacing:2px;">
+                <span class="fade-item delay-1">Ton cœur.</span><span class="fade-item delay-2">Ton sourire.</span><span class="fade-item delay-3">Ta force.</span>
+                <span class="fade-item delay-4">Ton âme.</span><span class="fade-item delay-5">Ta présence.</span><span class="fade-item delay-6">Ton amour.</span>
+            </div>
+            <div class="fade-item delay-6 serif-italic" style="font-size:1.8rem; color:#dac5b2;">“Je t'aime. Plus que les mots ne pourront jamais l'expliquer.”</div>
+        </section>
+
+        <!-- CHAPTER 3 - 30 Ans -->
+        <section id="chapter3" class="chapter">
+            <div class="big-number fade-item">30</div>
+            <div class="serif" style="font-size:1.8rem; letter-spacing:8px; margin-top:-0.5rem;">Trente ans de devenir.</div>
+            <div class="glass-card" style="max-width:650px; margin:1.5rem auto;">
+                <p>Mon bébé, bienvenue dans la trentaine. Ce n'est pas juste un autre anniversaire. C'est le début d'une toute nouvelle décennie. Une décennie de croissance. Une décennie de sagesse. Une décennie de construction. Une décennie de devenir. Une décennie de prières exaucées.</p>
+                <p style="margin-top:1rem;">Je prie pour que ces dix prochaines années deviennent les plus belles années de ta vie.</p>
+            </div>
+            <div class="timeline-numbers fade-item delay-2">
+                <span>30</span> <span style="color:#7f6e5e;">→</span> <span>31</span> <span style="color:#7f6e5e;">→</span> <span>32</span> <span style="color:#7f6e5e;">→</span> <span>35</span> <span style="color:#7f6e5e;">→</span> <span>40</span>
+            </div>
+            <div class="fade-item delay-3 serif-italic" style="margin-top:1.5rem;">“Que chaque année te rapproche un peu plus de l'homme que Dieu t'a destiné à être.”</div>
+        </section>
+
+        <!-- CHAPTER 4 - Mes Vœux -->
+        <section id="chapter4" class="chapter">
+            <h2 class="serif" style="font-size:2.6rem; font-weight:300;">Mes vœux pour ta prochaine décennie…</h2>
+            <div class="wish-grid">
+                <div class="wish-card fade-item"><h4>PAIX</h4><p>“Que tu connaisses une paix qu'aucune circonstance ne pourra te voler.”</p></div>
+                <div class="wish-card fade-item delay-1"><h4>BUT</h4><p>“Que tu découvres et marches avec confiance dans ton but.”</p></div>
+                <div class="wish-card fade-item delay-2"><h4>RÉUSSITE</h4><p>“Que ton travail acharné rencontre enfin l'opportunité.”</p></div>
+                <div class="wish-card fade-item delay-3"><h4>PROSPÉRITÉ</h4><p>“Que tout ce que tu construis prospère au-delà de tes attentes.”</p></div>
+                <div class="wish-card fade-item delay-4"><h4>SANTÉ</h4><p>“Que Dieu te protège, te fortifie et te donne de belles années devant toi.”</p></div>
+                <div class="wish-card fade-item delay-5"><h4>SAGESSE</h4><p>“Que chaque expérience te rende plus sage, plus fort et plus proche de ta destinée.”</p></div>
+                <div class="wish-card fade-item delay-6"><h4>AMOUR</h4><p>“Que ton cœur soit toujours entouré d'un amour sincère.”</p></div>
+                <div class="wish-card fade-item delay-7"><h4>JOIE</h4><p>“Que tu ries plus, voyages plus, rêves plus grand et vives pleinement.”</p></div>
+            </div>
+            <div class="serif-italic" style="font-size:1.6rem; color:#c8b297; margin:1.5rem 0;">“Que ta trentaine soit la décennie où tout commence enfin à avoir du sens.”</div>
+        </section>
+
+        <!-- CHAPTER 5 - Ma Prière -->
+        <section id="chapter5" class="chapter">
+            <h2 class="serif" style="font-size:2.8rem;">Ma prière pour toi.</h2>
+            <div class="glass-card" style="text-align:left; max-width:700px; background:rgba(10,8,7,0.7); border-left:2px solid #a88d79;">
+                <p class="fade-item">Seigneur,</p>
+                <p class="fade-item delay-1">Alors que Smith entre dans cette nouvelle décennie, je Te demande de marcher devant lui. Protège ses pas. Protège son cœur. Donne-lui la sagesse. Donne-lui la force. Donne-lui la paix.</p>
+                <p class="fade-item delay-2">Ouvre les portes qui sont pour lui et ferme celles qui ne le sont pas. Restaure ce qui doit être restauré. Guéris ce qui doit être guéri. Fortifie ce qui doit être fortifié.</p>
+                <p class="fade-item delay-3">Bénis le travail de ses mains. Bénis ses rêves. Bénis ses projets. Bénis son avenir.</p>
+                <p class="fade-item delay-4">Et quand il ne verra pas le chemin devant lui, rappelle-lui que Tu es déjà là. Que sa trentaine soit remplie d'alignement divin, de but, de paix, de prospérité et de beaux témoignages. Amen.</p>
+            </div>
+            <div class="fade-item delay-5 script" style="font-size:2rem; margin-top:2rem;">“Je prierai toujours pour toi.” ❤️</div>
+        </section>
+
+        <!-- CHAPTER 6 - Nous -->
+        <section id="chapter6" class="chapter">
+            <h2 class="serif" style="font-size:2.8rem;">Et puis… il y a nous.</h2>
+            <div class="glass-card" style="max-width:700px;">
+                <p class="fade-item">Je ne sais pas exactement ce que l'avenir nous réserve. Mais je sais que t'aimer a changé quelque chose en moi. Tu es devenu une partie de mon cœur, de mes pensées, de mes prières et de mes rêves.</p>
+                <p class="fade-item delay-1">Je veux rire avec toi. Je veux prier avec toi. Je veux construire avec toi. Je veux rêver avec toi. Je veux célébrer tes victoires. Je veux être à tes côtés dans les saisons difficiles.</p>
+                <p class="fade-item delay-2">Parce que l'amour ne se résume pas aux beaux jours. C'est se choisir l'un l'autre. Encore. Et encore. Et encore.</p>
+            </div>
+            <div class="fade-item delay-3" style="font-size:3.2rem; font-family:'Cormorant Garamond', serif; font-weight:200; letter-spacing:6px; margin:1.5rem 0;">“Je te choisis.”</div>
+            <div class="fade-item delay-4 serif-italic">Aujourd'hui. Demain. Et chaque jour que Dieu nous accordera.</div>
+        </section>
+
+        <!-- CHAPTER 7 - Ton Avenir -->
+        <section id="chapter7" class="chapter">
+            <h2 class="serif" style="font-size:2.6rem;">J'espère pouvoir en être témoin.</h2>
+            <div style="display:flex; flex-wrap:wrap; gap:0.8rem 2.5rem; justify-content:center; margin:1.8rem 0; color:#c8b297; font-size:1.1rem; letter-spacing:1px;">
+                <span class="fade-item">Tes victoires.</span><span class="fade-item delay-1">Tes rêves qui se réalisent.</span><span class="fade-item delay-2">Tes voyages.</span>
+                <span class="fade-item delay-3">Tes projets.</span><span class="fade-item delay-4">Ton rire.</span><span class="fade-item delay-5">Tes accomplissements.</span>
+                <span class="fade-item delay-6">Tes jours paisibles.</span><span class="fade-item delay-7">Tes moments de folie.</span><span class="fade-item delay-8">Tes prières qui deviennent témoignages.</span>
+            </div>
+            <div class="fade-item delay-9" style="max-width:600px; margin:1.5rem auto; font-weight:200;">“J'espère être là quand tu regarderas en arrière sur ta trentaine et que tu réaliseras le chemin parcouru.”</div>
+            <div class="fade-item delay-10 serif-italic" style="font-size:1.4rem;">“Et si Dieu le permet… j'espère pouvoir célébrer encore beaucoup d'anniversaires avec toi.”</div>
+        </section>
+
+        <!-- CHAPTER 8 - Ton Cadeau -->
+        <section id="chapter8" class="chapter">
+            <h2 class="serif" style="font-size:2.8rem;">Et oui… j'ai quelque chose pour toi.</h2>
+            <div class="fade-item" style="font-size:1.4rem;">“Mon bébé, j'arrive avec ton cadeau.”</div>
+            <div class="gift-box" id="giftBox">
+                <div class="gift-lid"></div>
+                <div class="gift-ribbon"></div>
+            </div>
+            <div class="fade-item delay-1" style="max-width:600px;">“Ce n'est pas qu'un simple cadeau… C'est un petit morceau de mon amour pour toi.”</div>
+            <div class="fade-item delay-2" style="max-width:600px; margin-top:1.5rem; font-weight:200;">“Parce que même si aucun cadeau matériel ne pourrait jamais exprimer pleinement ce que tu représentes pour moi, je voulais mettre quelque chose entre tes mains et te dire : ‘J'ai pensé à toi. J'ai choisi ceci pour toi. Je voulais te faire sourire.’ ❤️”</div>
+            <button class="btn-enter" style="margin-top:1rem;" onclick="openGift()">Ouvrir le cadeau</button>
+        </section>
+
+        <!-- CHAPTER 9 - Ma Lettre -->
+        <section id="chapter9" class="chapter">
+            <h2 class="serif" style="font-size:2.6rem;">Une lettre de l'amour de ta vie.</h2>
+            <div class="letter-box">
+                <p class="fade-item">Mon amour,</p>
+                <p class="fade-item delay-1">Si tu te demandes un jour combien tu comptes pour moi, j'espère que tu reviendras sur cette page. J'espère que tu te souviendras qu'il y a quelqu'un qui croit en toi. Quelqu'un qui prie pour toi. Quelqu'un qui veut te voir gagner. Quelqu'un qui veut te voir heureux. Quelqu'un qui veut te voir devenir tout ce que Dieu t'a créé pour être.</p>
+                <p class="fade-item delay-2">Je t'aime dans les beaux moments. Je t'aime dans les moments compliqués. Je t'aime quand tout a du sens. Et je t'aime quand la vie semble confuse.</p>
+                <p class="fade-item delay-3">Tu n'as pas besoin d'être parfait pour que je t'aime. Tu as juste besoin d'être toi. Et Smith… tu es assez. Plus qu'assez. Tu es aimé. Profondément. Vraiment. Complètement.</p>
+                <div class="script-sign fade-item delay-4">Souviens-toi toujours de cela.</div>
+            </div>
+        </section>
+
+        <!-- CHAPTER 10 - Anniversaire -->
+        <section id="chapter10" class="chapter">
+            <div style="position:relative; z-index:2;">
+                <div class="big-number fade-item">30</div>
+                <div class="fade-item delay-1" style="font-size:2.6rem; font-family:'Cormorant Garamond', serif; font-weight:300; letter-spacing:6px;">JOYEUX ANNIVERSAIRE, MON AMOUR.</div>
+                <div class="fade-item delay-2" style="letter-spacing:6px; color:#b7a08b;">23 • 08 • 2026</div>
+                <div class="glass-card fade-item delay-3" style="max-width:680px; margin:1.8rem auto;">
+                    <p>Joyeux 30e anniversaire, mon bébé. Que ce nouveau chapitre t'apporte tout ce que ton cœur a prié en silence. Que Dieu te protège. Qu'Il te guide. Qu'Il te bénisse. Qu'Il t'élève. Qu'Il te donne la paix. Qu'Il te donne la joie. Et que cette décennie devienne une histoire dont tu seras fier de parler.</p>
+                </div>
+                <div class="fade-item delay-4" style="font-size:2.2rem; letter-spacing:4px;">TU ES AIMÉ.</div>
+                <div class="fade-item delay-5" style="font-size:2rem; letter-spacing:3px; color:#c8b297;">TU ES CHOISI.</div>
+                <div class="fade-item delay-6" style="font-size:2rem; letter-spacing:3px; color:#b7a08b;">TU ES BÉNI.</div>
+                <div class="fade-item delay-7" style="font-size:2.4rem; font-family:'Cormorant Garamond', serif; letter-spacing:6px; margin:1.2rem 0;">TU ES MON AMOUR. ❤️</div>
+                <div class="fade-item delay-8 script" style="font-size:2.2rem;">Joyeux Anniversaire, Smith.</div>
+                <div class="fade-item delay-9" style="font-weight:200;">De la femme qui t'aime plus que les mots ne peuvent le dire…</div>
+                <div class="fade-item delay-10 script" style="font-size:2rem; margin-top:0.5rem;">L'amour de ta vie. ❤️‍🔥</div>
+                <div class="fade-item delay-11 serif-italic" style="font-size:1.6rem; margin-top:1rem;">“Je t'aime. Toujours.”</div>
+            </div>
+        </section>
+
+        <div class="footer-sign">
+            Fait avec tout mon amour, par l'amour de ta vie. ❤️‍🔥<br>
+            Joyeux 30e Anniversaire, Smith. 23 Août 2026.
+        </div>
+    </div>
+
+    <!-- musique button -->
+    <button class="music-btn" id="musicBtn">♫ Jouer notre chanson</button>
+    
+    <!-- Votre fichier love.mp3 -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="love.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // ============================================
+        // 0. FORCER LE SCROLL EN HAUT AU CHARGEMENT
+        // ============================================
+        window.addEventListener('load', function() {
+            // Remonter tout en haut de la page
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            // Forcer le focus sur le début
+            document.documentElement.scrollTop = 0;
+            document.body.scrollTop = 0;
+            
+            // Lancer les confettis
+            launchConfetti(120, 4000);
+        });
+
+        // ============================================
+        // 1. CONFETTIS
+        // ============================================
+        function launchConfetti(count = 120, duration = 4000) {
+            const container = document.createElement('div');
+            container.className = 'confetti-container';
+            document.body.appendChild(container);
+            const colors = ['#c8b297', '#dac5b2', '#a88d79', '#b7a08b', '#f0e1d2', '#a5453a', '#e6d5c0'];
+            for (let i = 0; i < count; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.width = (4 + Math.random() * 8) + 'px';
+                piece.style.height = (4 + Math.random() * 8) + 'px';
+                piece.style.animationDuration = (3 + Math.random() * 5) + 's';
+                piece.style.animationDelay = (Math.random() * 1.5) + 's';
+                piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '1px';
+                container.appendChild(piece);
+            }
+            setTimeout(() => container.remove(), duration + 1500);
+        }
+
+        // ============================================
+        // 2. INTERSECTION OBSERVER (fade-in des chapitres)
+        // ============================================
+        const chapters = document.querySelectorAll('.chapter');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    const items = entry.target.querySelectorAll('.fade-item');
+                    items.forEach((el, idx) => {
+                        setTimeout(() => el.classList.add('visible'), 120 * idx);
+                    });
+                }
+            });
+        }, { threshold: 0.2, rootMargin: '0px 0px -50px 0px' });
+        chapters.forEach(ch => observer.observe(ch));
+
+        // ============================================
+        // 3. GIFT BOX
+        // ============================================
+        function openGift() {
+            const box = document.getElementById('giftBox');
+            box.classList.toggle('open');
+        }
+
+        // ============================================
+        // 4. MUSIQUE - LECTURE AUTOMATIQUE AMÉLIORÉE 🎵
+        // ============================================
+        const musicBtn = document.getElementById('musicBtn');
+        const audio = document.getElementById('bgMusic');
+        let isPlaying = false;
+
+        // Fonction pour lancer la musique
+        function startMusic() {
+            if (!isPlaying) {
+                audio.play().then(() => {
+                    musicBtn.textContent = '♫ Pause';
+                    isPlaying = true;
+                }).catch(() => {
+                    // Silencieux - on laisse l'utilisateur cliquer
+                });
+            }
+        }
+
+        // ✅ La musique démarre au PREMIER CLIC n'importe où sur la page
+        document.addEventListener('click', startMusic, { once: true });
+
+        // ✅ La musique démarre aussi au premier scroll (si l'utilisateur scroll avant de cliquer)
+        document.addEventListener('scroll', startMusic, { once: true });
+
+        // ✅ La musique démarre aussi au premier toucher (mobile)
+        document.addEventListener('touchstart', startMusic, { once: true });
+
+        // Le bouton permet de mettre en pause / reprendre
+        musicBtn.addEventListener('click', function(e) {
+            e.stopPropagation(); // Évite les conflits
+            if (isPlaying) {
+                audio.pause();
+                musicBtn.textContent = '♫ Jouer notre chanson';
+                isPlaying = false;
+            } else {
+                audio.play().catch(() => {
+                    alert("Le fichier love.mp3 est introuvable. Vérifiez qu'il est bien dans le même dossier que index.html.");
+                });
+                musicBtn.textContent = '♫ Pause';
+                isPlaying = true;
+            }
+        });
+
+        // ============================================
+        // 5. CONFETTIS À LA FIN
+        // ============================================
+        let confettiLaunched = false;
+        const lastChapter = document.getElementById('chapter10');
+        const confettiObserver = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting && !confettiLaunched) {
+                launchConfetti(150, 5000);
+                confettiLaunched = true;
+            }
+        }, { threshold: 0.3 });
+        if (lastChapter) confettiObserver.observe(lastChapter);
+
+        // ============================================
+        // 6. NAVIGATION SMOOTH
+        // ============================================
+        document.querySelectorAll('.nav-chapters a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // ============================================
+        // 7. PARTICULES (light leaks)
+        // ============================================
+        (function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 18; i++) {
+                const dot = document.createElement('div');
+                dot.style.position = 'absolute';
+                dot.style.width = (2 + Math.random() * 5) + 'px';
+                dot.style.height = dot.style.width;
+                dot.style.background = 'rgba(200, 178, 151, 0.08)';
+                dot.style.borderRadius = '50%';
+                dot.style.left = Math.random() * 100 + '%';
+                dot.style.top = Math.random() * 100 + '%';
+                dot.style.filter = 'blur(6px)';
+                dot.style.animation = 'floatParticle ' + (10 + Math.random() * 20) + 's infinite alternate ease-in-out';
+                container.appendChild(dot);
+            }
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes floatParticle {
+                    0% { transform: translate(0,0) scale(1); opacity:0.15; }
+                    100% { transform: translate(${Math.random()*60-30}px, ${Math.random()*60-30}px) scale(1.8); opacity:0.4; }
+                }
+            `;
+            document.head.appendChild(style);
+        })();
+    </script>
+</body>
+</html>
